@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soul Radio by Storytakeflow</title>
+<meta name="description" content="Soul Radio by Storytakeflow — Christian radio playing only Storytakeflow's own songs. Low-data streaming, offline listening in the app, worship, kids' hour, Kariba Piano instrumentals and Smooth Dance.">
+<meta name="theme-color" content="#0d1426">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-block="worship">
+<div id="maintenance" class="maintenance hidden">
+  <div class="glass maint-card">
+    <div class="lockup-sm">SOUL RADIO</div>
+    <p>Soul Radio is briefly off air for maintenance. Please check back soon.</p>
+  </div>
+</div>
+
+<header class="topbar glass">
+  <div class="brand">
+    <img src="icons/icon-192.png" alt="" class="brand-ico">
+    <div>
+      <div class="lockup">SOUL RADIO</div>
+      <div class="byline">by Storytakeflow</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="premiumBadge" class="badge gold hidden">PREMIUM</span>
+    <span id="liveDot" class="badge live hidden">● ON AIR</span>
+  </div>
+</header>
+
+<div id="announce" class="announce hidden"></div>
+
+<main>
+  <!-- LIVE VIEW -->
+  <section id="view-live" class="view active">
+    <div class="hero glass">
+      <img id="blockArt" class="hero-art" src="assets/art/worship.png" alt="Soul Radio block artwork">
+      <div class="hero-shade"></div>
+      <div class="hero-text">
+        <div id="blockBadge" class="badge block-badge">WORSHIP</div>
+        <h1 id="blockName">Worship</h1>
+        <p id="blockTimes" class="block-times"></p>
+      </div>
+    </div>
+
+    <div class="player glass">
+      <div class="np-label" data-i18n="now_playing">Now Playing</div>
+      <div id="npTitle" class="np-title">Press play to tune in</div>
+      <div id="npArtist" class="np-artist">Soul Radio by Storytakeflow</div>
+      <div class="np-next"><span data-i18n="up_next">Up Next</span>: <span id="npNext">—</span></div>
+      <div class="progress"><div id="progFill"></div></div>
+      <div class="controls">
+        <button id="btnPrev" class="ctl" aria-label="Previous">⏮</button>
+        <button id="btnPlay" class="ctl main" aria-label="Play or pause">▶</button>
+        <button id="btnNext" class="ctl" aria-label="Next">⏭</button>
+        <button id="btnFav" class="ctl" aria-label="Favourite">♡</button>
+      </div>
+      <div class="quality-row">
+        <span class="q-label" data-i18n="quality">Quality</span>
+        <div class="seg" id="qualitySeg">
+          <button data-q="saver">Saver</button>
+          <button data-q="standard" class="on">Standard</button>
+          <button data-q="high">High</button>
+        </div>
+      </div>
+      <div class="data-line"><span data-i18n="data_used">Data used this session</span>: <strong id="dataUsed">0 MB</strong> · <span id="rateHint">Low-data stream ≈ 48 kbps</span></div>
+      <div id="verseBox" class="verse">
+        <div id="verseText" class="verse-text"></div>
+        <div id="verseRef" class="verse-ref"></div>
+      </div>
+      <div class="quick-actions">
+        <a id="waRequest" class="chip" target="_blank" rel="noopener">🎵 <span data-i18n="request_song">Song Request</span></a>
+        <a id="waShare" class="chip" target="_blank" rel="noopener">↗ <span data-i18n="share">Share</span></a>
+        <button id="btnDownloadNp" class="chip">⬇ <span data-i18n="download">Download</span></button>
+      </div>
+    </div>
+
+    <div class="glass panel">
+      <h2 data-i18n="coming_up">Coming Up Today</h2>
+      <div id="todayGuide"></div>
+    </div>
+  </section>
+
+  <!-- LIBRARY VIEW -->
+  <section id="view-library" class="view">
+    <div class="glass panel">
+      <h2 data-i18n="blocks">Blocks &amp; Albums</h2>
+      <div id="blockList"></div>
+    </div>
+    <div class="glass panel">
+      <h2>⭐ <span data-i18n="favourites">Favourites</span></h2>
+      <div id="favList" class="track-list"></div>
+    </div>
+    <div class="glass panel">
+      <h2>🕘 <span data-i18n="recently">Recently Played</span></h2>
+      <div id="recentList" class="track-list"></div>
+    </div>
+    <div class="glass panel">
+      <h2>⬇ <span data-i18n="downloads">Downloads (in-app only)</span></h2>
+      <p class="muted" id="storageLine">Downloads live inside the app and play offline here. They are not saved as files on your phone.</p>
+      <div id="dlList" class="track-list"></div>
+      <button id="btnClearDl" class="btn ghost danger">Delete all downloads</button>
+    </div>
+    <div class="glass panel soon">
+      <h2>Coming Soon</h2>
+      <p><strong>FYREWORD — Don't Wait</strong> (8 tracks) joins the Worship block on release day, <strong>Fri Dec 4, 2026</strong>.</p>
+      <p><strong>Merry Christmas! A Baby in Bethlehem</strong> — the kids' Christmas album joins Kids' Hour when its fresh release goes live.</p>
+      <p><strong>Kariba Piano 2</strong> — joins Instrumentals and Smooth Dance on release.</p>
+    </div>
+  </section>
+
+  <!-- GUIDE VIEW -->
+  <section id="view-guide" class="view">
+    <div class="glass panel">
+      <h2 data-i18n="guide_title">Programme Guide</h2>
+      <p class="muted">Times shown in Detroit and Harare.</p>
+      <div id="fullGuide"></div>
+    </div>
+  </section>
+
+  <!-- MORE VIEW -->
+  <section id="view-more" class="view">
+    <div class="glass panel">
+      <h2>👑 <span data-i18n="premium">Premium</span></h2>
+      <ul class="benefits">
+        <li>Ad-free listening</li>
+        <li>Offline downloads inside the app</li>
+        <li>High quality streaming (128 kbps)</li>
+        <li>Early access to new albums</li>
+      </ul>
+      <label class="switch-row"><span>Preview Premium (demo switch)</span>
+        <span class="switch"><input type="checkbox" id="premiumToggle"><span class="track"></span></span></label>
+      <p class="muted">Premium payments are not switched on yet. When they launch, Premium will be payable by card and mobile money.</p>
+      <button class="btn ghost" disabled>Support Soul Radio — coming soon</button>
+    </div>
+
+    <div class="glass panel">
+      <h2>⚙ <span data-i18n="settings">Settings</span></h2>
+      <label class="switch-row"><span data-i18n="data_saver">Data Saver (always use the low-data stream)</span>
+        <span class="switch"><input type="checkbox" id="setDataSaver"><span class="track"></span></span></label>
+      <label class="switch-row"><span data-i18n="autoplay_next">Autoplay the next block when the schedule changes</span>
+        <span class="switch"><input type="checkbox" id="setAutoplay" checked><span class="track"></span></span></label>
+      <label class="switch-row"><span data-i18n="notifications">Block-start reminders (while the app is open)</span>
+        <span class="switch"><input type="checkbox" id="setNotify"><span class="track"></span></span></label>
+      <div class="field">
+        <label data-i18n="sleep_timer">Sleep timer</label>
+        <select id="setSleep">
+          <option value="0">Off</option><option value="15">15 min</option>
+          <option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option>
+        </select>
+      </div>
+      <div class="field">
+        <label data-i18n="language">Language</label>
+        <select id="setLang">
+          <option value="en">English</option><option value="sn">Shona</option><option value="nd">Ndebele</option>
+        </select>
+      </div>
+      <div class="field">
+        <label data-i18n="quality">Quality</label>
+        <select id="setQuality">
+          <option value="saver">Saver — lowest data</option>
+          <option value="standard">Standard — low data (48 kbps)</option>
+          <option value="high">High — 128 kbps (Premium)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="glass panel">
+      <h2>📣 <span data-i18n="advertise">Advertise on Soul Radio</span></h2>
+      <p>Reach listeners in Zimbabwe, South Africa, the UK, the US and beyond — gospel families, diaspora homes and Kariba Piano fans.</p>
+      <p class="muted"><strong>DRAFT RATE CARD (to be confirmed):</strong> House rate from $25 per week of advert breaks · Block sponsorship (Kids' Hour / Worship / Smooth Dance) from $75 per week · Dedications and shout-outs from $5.</p>
+      <form id="adForm">
+        <div class="field"><label>Business name</label><input required name="biz" autocomplete="organization"></div>
+        <div class="field"><label>Your contact (WhatsApp or email)</label><input required name="contact"></div>
+        <div class="field"><label>Block preference</label>
+          <select name="block"><option>Any block</option><option>Worship</option><option>Kids' Hour</option><option>Instrumentals</option><option>Smooth Dance</option><option>Sax Christmas (December)</option></select></div>
+        <div class="field"><label>Message</label><textarea name="msg" rows="3"></textarea></div>
+        <button class="btn gold" type="submit">Send enquiry</button>
+        <a id="adMailto" class="btn ghost" href="#">Or email us instead</a>
+      </form>
+      <p id="adSaved" class="muted hidden">Saved on this device. Tap "Or email us instead" to send it through right away.</p>
+    </div>
+
+    <div class="glass panel">
+      <h2>🔐 Admin</h2>
+      <div id="adminGate">
+        <div class="field"><label>Admin passcode</label><input type="password" id="adminPass" inputmode="numeric"></div>
+        <button class="btn ghost" id="btnAdminLogin">Open Admin</button>
+      </div>
+      <div id="adminPanel" class="hidden">
+        <h3>Live Control — go live anywhere</h3>
+        <p class="muted warn">Honest status: these controls are wired and saved on this device. Actual pushing to TikTok / YouTube / Facebook activates when the streaming-server step is connected. Nothing here is pretending to be live yet.</p>
+        <div id="liveControls"></div>
+        <div class="field"><label>Stream title</label><input id="admStreamTitle" placeholder="Soul Radio by Storytakeflow — Worship"></div>
+        <h3>Advert Breaks</h3>
+        <label class="switch-row"><span>Advert breaks on</span><span class="switch"><input type="checkbox" id="admAdsOn" checked><span class="track"></span></span></label>
+        <div class="field"><label>Break every (minutes of music)</label>
+          <select id="admAdFreq"><option>15</option><option>20</option><option selected>25</option><option>30</option></select></div>
+        <div id="admAdList"></div>
+        <h3>Station</h3>
+        <div class="field"><label>Announcement banner (shows in the app when set)</label><input id="admAnnounce" placeholder="e.g. FYREWORD album lands Dec 4!"></div>
+        <label class="switch-row"><span>Maintenance mode</span><span class="switch"><input type="checkbox" id="admMaint"><span class="track"></span></span></label>
+        <h3>Premium Features</h3>
+        <div id="admPremiumFlags"></div>
+        <h3>Schedule Overview</h3>
+        <div id="admSchedule"></div>
+        <h3>Listener Stats (this device, MVP)</h3>
+        <div id="admStats" class="muted"></div>
+        <h3>Change Passcode</h3>
+        <div class="field"><label>New passcode</label><input id="admNewPass"></div>
+        <button class="btn gold" id="btnAdminSave">Save admin settings</button>
+        <button class="btn ghost" id="btnAdminLock">Lock admin</button>
+        <p id="admSaved" class="muted hidden">Saved.</p>
+      </div>
+    </div>
+
+    <p class="foot muted">Soul Radio by Storytakeflow · All songs by Storytakeflow · Excellence or nothing</p>
+  </section>
+</main>
+
+<nav class="tabbar glass">
+  <button data-view="live" class="on">📻<span data-i18n="nav_live">Live</span></button>
+  <button data-view="library">🎵<span data-i18n="nav_library">Library</span></button>
+  <button data-view="guide">🗓<span data-i18n="nav_guide">Guide</span></button>
+  <button data-view="more">⚙<span data-i18n="nav_more">More</span></button>
+</nav>
+
+<audio id="player" preload="none"></audio>
+<script src="app.js"></script>
+</body>
+</html>
